@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
+<title>Everbloom • A garden that never wilts</title>
+<style>
+@font-face{font-family:Garden;src:url(serif.woff)}
+@font-face{font-family:Garden;src:url(serif_Italic.woff);font-style:italic}
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden;background:#281728;color:#fff9ea;font:14px Arial,sans-serif}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;background:#1c1420;opacity:var(--veil,0)}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+#lights,#bloom,main,time{pointer-events:none}
+main{position:fixed;inset:0;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;text-align:center;padding-top:14vh;background:linear-gradient(#37132b70,transparent 48%);text-shadow:0 2px 16px #381028ad}
+h1{margin:0;font:400 min(10vw,8.5vh)/1.1 Garden;letter-spacing:-.035em}
+p{font:italic min(6vw,4.3vh)/1.12 Garden;margin:1.8vh 0}
+
+time,small{font:500 clamp(10px,1.5vh,15px) Arial;letter-spacing:.36em;text-shadow:0 1px 6px #411923}
+small{display:block;margin-bottom:1.5vh}
+time{position:fixed;top:7%;width:100%;text-align:center;opacity:0}
+#replay{position:fixed;left:0;right:0;bottom:max(5vh,env(safe-area-inset-bottom));text-align:center;font:italic min(4.6vw,2.8vh)/1 Garden;letter-spacing:.04em;opacity:0;pointer-events:none;text-shadow:0 1px 10px #411923;transition:opacity 1.6s ease 1.4s}
+body.ended #replay{opacity:.82}
+#bloom{mix-blend-mode:screen;filter:blur(9px);opacity:0}
+</style>
+<body>
+<canvas id="field" aria-label="Drag to steer or use WASD. Fly through flowers from golden hour to moonlight. Space pauses, R or a click after the ending restarts, M toggles music."></canvas>
+<canvas id="bloom" aria-hidden="true"></canvas><time aria-hidden="true"></time>
+<canvas id="lights" aria-hidden="true"></canvas>
+<main><h1>an entire garden</h1><p>just for you..</p></main>
+<div id="replay" aria-hidden="true">tap anywhere to replay</div>
+<script src="meadow.js?v=7"></script>
+<script src="garden.js?v=8"></script>
+</body></html>
